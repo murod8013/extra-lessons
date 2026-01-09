@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>E-Cars</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 30px;
+      }
+      .company {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+      }
+      .company a {
+        text-decoration: none;
+        font-weight: bold;
+        color: #007bff;
+      }
+
+      .company-link {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .company-link:hover {
+        text-decoration: underline;
+        color: #1e40af;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content">
+      <h1 color="#007bff">
+        ⚡ BMW, BYD, Mercedes va Tesla kompaniyalarining umumiy jihatlari
+      </h1>
+
+      <p>
+        BMW, BYD, Mercedes-Benz va Tesla bugungi avtomobil sanoatining eng muhim
+        va yetakchi kompaniyalaridan hisoblanadi. Ular turli mamlakatlarda
+        tashkil topgan bo‘lishiga qaramay, faoliyat yo‘nalishlari va
+        strategiyalarida bir qator umumiy jihatlar mavjud.
+      </p>
+
+      <p>
+        Birinchidan, ushbu kompaniyalarning barchasi elektromobillar ishlab
+        chiqarishga jiddiy e’tibor qaratmoqda. Ichki yonuv dvigatellariga
+        asoslangan an’anaviy avtomobillardan voz kechib, elektr va gibrid
+        texnologiyalarni rivojlantirish ularning asosiy strategik yo‘nalishiga
+        aylangan. Bu jarayon ekologik talablar va global iqlim muammolari bilan
+        chambarchas bog‘liq.
+      </p>
+
+      <p>
+        Ikkinchidan, BMW, BYD, Mercedes va Tesla avtomobillari yuqori darajadagi
+        texnologiyalar bilan jihozlangan. Sun’iy intellekt, avtopilot tizimlari,
+        raqamli boshqaruv panellari, katta sensor ekranlar hamda onlayn dasturiy
+        yangilanishlar (OTA) ushbu brendlar mahsulotlarining ajralmas qismidir.
+        Bu esa avtomobilni oddiy transport vositasidan ko‘ra aqlli texnologik
+        mahsulotga aylantirmoqda.
+      </p>
+
+      <p>
+        Uchinchidan, ushbu kompaniyalar sifat va brend imijiga katta ahamiyat
+        beradi. BMW va Mercedes premium segmentda uzoq yillik tajribaga ega
+        bo‘lsa, Tesla texnologik innovatsiyalar orqali premium maqomga erishgan.
+        BYD esa yuqori sifatni nisbatan qulay narx bilan uyg‘unlashtirib, global
+        bozorda o‘z o‘rnini mustahkamlab bormoqda.
+      </p>
+
+      <p>
+        To‘rtinchidan, mazkur kompaniyalar global bozor uchun ishlaydi. Ularning
+        avtomobillari Yevropa, AQSh, Osiyo va boshqa yirik bozorlarda sotiladi.
+        Ishlab chiqarish va savdo tarmoqlari bir nechta qit’alarni qamrab olgan
+        bo‘lib, bu ularni xalqaro miqyosdagi yirik korporatsiyalarga
+        aylantiradi.
+      </p>
+
+      <p>
+        Beshinchidan, ekologik mas’uliyat ushbu kompaniyalarning umumiy ustuvor
+        yo‘nalishlaridan biridir. Ular karbonat angidrid (CO₂) chiqindilarini
+        kamaytirish, qayta ishlanadigan materiallardan foydalanish va “yashil
+        energiya” konsepsiyasini rivojlantirishga intilmoqda. Bu esa nafaqat
+        atrof-muhitni muhofaza qilish, balki zamonaviy iste’molchilar talabiga
+        javob berish uchun ham muhimdir.
+      </p>
+
+      <p>
+        Xulosa qilib aytganda, BMW, BYD, Mercedes va Tesla kompaniyalarini
+        elektromobillar, innovatsion texnologiyalar, premium sifat, global bozor
+        va ekologik mas’uliyat kabi omillar birlashtirib turadi. Aynan shu
+        jihatlar ularni zamonaviy avtomobil sanoatining yetakchi brendlariga
+        aylantirgan.
+      </p>
+    </div>
+    <script>
+      const links = {
+        BMW: " bmw.html",
+        BYD: " BYD.html",
+        Tesla: " tesla.html",
+        Mercedes: " mercedez_benz.html",
+        "Mercedes-Benz": " mercedez_benz.html",
+      };
+
+      const content = document.getElementById("content");
+
+      let html = content.innerHTML;
+
+      for (const brand in links) {
+        const regex = new RegExp(`\\b${brand}\\b`, "g");
+        html = html.replace(
+          regex,
+          `<a href="${links[brand]}" class="company-link">${brand}</a>`
+        );
+      }
+
+      content.innerHTML = html;
+    </script>
+  </body>
+</html>

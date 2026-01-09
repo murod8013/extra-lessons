@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BYD</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+        background: #f2f2f2;
+      }
+
+      /* Asosiy container */
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      h1 {
+        color: #111827;
+      }
+
+      a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Slider */
+      .slider {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+        height: 600px;
+        margin: 0 auto 30px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #ffffff;
+      }
+
+      .slides {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .slides img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      /* Buttons */
+      .prev,
+      .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(92, 191, 227, 0.6);
+        color: white;
+        border: none;
+        font-size: 22px;
+        padding: 10px 14px;
+        cursor: pointer;
+        border-radius: 50%;
+      }
+
+      .prev {
+        left: 15px;
+      }
+      .next {
+        right: 15px;
+      }
+
+      .prev:hover,
+      .next:hover {
+        background: rgba(0, 0, 0, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>BYD</h1>
+
+      <div class="slider">
+        <div class="slides">
+          <img src="./byd-seal.webp" alt="BYD Seal" />
+          <img src="./byd-han.webp" alt="BYD Han" />
+          <img src="./byd-atto3.webp" alt="BYD Atto 3" />
+        </div>
+
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+
+      <p>
+        BYD (Build Your Dreams) — Xitoyning eng yirik elektromobil ishlab
+        chiqaruvchilardan biri bo‘lib, bugungi kunda dunyo bozorida Tesla bilan
+        raqobat qilmoqda.
+      </p>
+
+      <ul>
+        <li>Asos solingan: 1995 yil</li>
+        <li>Asosiy markaz: Shenzhen, Xitoy</li>
+        <li>
+          Asosiy mahsulot: Elektromobillar, gibrid avtomobillar, batareyalar
+        </li>
+        <li>
+          Texnologiya: Blade Battery, elektr va plug-in gibrid platformalar
+        </li>
+        <li>
+          Global bozor: Osiyo, Yevropa, Janubiy Amerika va boshqa davlatlar
+        </li>
+      </ul>
+
+      <p><a href="homework.html">⬅ Orqaga</a></p>
+    </div>
+
+    <script>
+      const slides = document.querySelector(".slides");
+      const images = document.querySelectorAll(".slides img");
+      const prev = document.querySelector(".prev");
+      const next = document.querySelector(".next");
+
+      let currentIndex = 1; // 1 ga teng, chunki 0-da clone bo‘ladi
+
+      // Clone birinchi va oxirgi rasm
+      const firstClone = images[0].cloneNode(true);
+      const lastClone = images[images.length - 1].cloneNode(true);
+
+      slides.appendChild(firstClone);
+      slides.insertBefore(lastClone, images[0]);
+
+      const allImages = document.querySelectorAll(".slides img");
+      const slideWidth = 100; // 100%
+
+      slides.style.transform = `translateX(${-slideWidth * currentIndex}%)`;
+
+      // Silliq siljitish
+      function moveToSlide(index) {
+        slides.style.transition = "transform 2.5s ease-in-out";
+        slides.style.transform = `translateX(${-slideWidth * index}%)`;
+      }
+
+      // Tugmalar
+      next.addEventListener("click", () => {
+        currentIndex++;
+        moveToSlide(currentIndex);
+      });
+
+      prev.addEventListener("click", () => {
+        currentIndex--;
+        moveToSlide(currentIndex);
+      });
+
+      // Transition tugagach loop qilish
+      slides.addEventListener("transitionend", () => {
+        if (allImages[currentIndex] === firstClone) {
+          slides.style.transition = "none";
+          currentIndex = 1;
+          slides.style.transform = `translateX(${-slideWidth * currentIndex}%)`;
+        }
+        if (allImages[currentIndex] === lastClone) {
+          slides.style.transition = "none";
+          currentIndex = allImages.length - 2;
+          slides.style.transform = `translateX(${-slideWidth * currentIndex}%)`;
+        }
+      });
+
+      // Auto-slide (optional)
+      setInterval(() => {
+        next.click();
+      }, 9000);
+    </script>
+  </body>
+</html>
